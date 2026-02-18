@@ -1,0 +1,273 @@
+<!-- Bootstrap-based Contact Hero Section -->
+<section class="hero-section">
+  <div class="hero-overlay"></div>
+  <div class="hero-particles"></div>
+  <div class="container">
+    <div class="hero-content text-center text-white">
+      <div class="hero-badge mb-4">
+        <span class="badge bg-warning text-dark px-3 py-2">
+          <i class="bi bi-telephone-fill me-2"></i>Get In Touch
+        </span>
+      </div>
+      <h1 class="display-2 fw-bold mb-4 text-gradient">Contact Us</h1>
+      <p class="lead mb-5">Get in touch for all your forklift needs</p>
+      
+      <div class="hero-features d-flex justify-content-center flex-wrap gap-4 mb-5">
+        <div class="d-flex align-items-center">
+          <i class="bi bi-headset text-warning me-2"></i>
+          <span>24/7 Support</span>
+        </div>
+        <div class="d-flex align-items-center">
+          <i class="bi bi-lightning-fill text-warning me-2"></i>
+          <span>Quick Response</span>
+        </div>
+        <div class="d-flex align-items-center">
+          <i class="bi bi-handshake text-warning me-2"></i>
+          <span>Expert Advice</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-bg position-absolute top-0 start-0 w-100 h-100">
+    <img src="assets/images/hero/forklift-contact-hero.jpg" 
+         alt="Forklift Service Team" class="w-100 h-100 object-fit-cover">
+  </div>
+</section>
+
+<!-- Contact Content Section -->
+<section class="industrial-section industrial-section-light">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-subtitle">Contact Information</span>
+      <h2 class="section-title">Get in Touch</h2>
+      <p class="section-description">We're here to help with all your forklift needs</p>
+    </div>
+
+    <div class="row g-5 mb-5">
+      <div class="col-lg-5">
+        <div class="row g-3 mb-4">
+          <div class="col-12">
+            <div class="card industrial-card">
+              <div class="card-body d-flex align-items-center">
+                <div class="industrial-icon-box me-3">
+                  <i class="bi bi-geo-alt-fill"></i>
+                </div>
+                <div>
+                  <h5 class="card-title mb-1">Address</h5>
+                  <p class="card-text text-muted mb-2">123 Industrial Area, City, State, PIN - 123456</p>
+                  <a href="#" class="btn btn-sm btn-outline-primary">
+                    <i class="bi bi-map me-1"></i>Get Directions
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="col-12">
+            <div class="card industrial-card">
+              <div class="card-body d-flex align-items-center">
+                <div class="industrial-icon-box me-3">
+                  <i class="bi bi-telephone-fill"></i>
+                </div>
+                <div>
+                  <h5 class="card-title mb-1">Phone</h5>
+                  <p class="card-text text-muted mb-2">+91 9876543210</p>
+                  <a href="tel:+919876543210" class="btn btn-sm btn-outline-primary">
+                    <i class="bi bi-telephone me-1"></i>Call Now
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="col-12">
+            <div class="card industrial-card">
+              <div class="card-body d-flex align-items-center">
+                <div class="industrial-icon-box me-3">
+                  <i class="bi bi-envelope-fill"></i>
+                </div>
+                <div>
+                  <h5 class="card-title mb-1">Email</h5>
+                  <p class="card-text text-muted mb-2">info@gemssquare.com</p>
+                  <a href="mailto:info@gemssquare.com" class="btn btn-sm btn-outline-primary">
+                    <i class="bi bi-envelope me-1"></i>Send Email
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="col-12">
+            <div class="card industrial-card">
+              <div class="card-body d-flex align-items-center">
+                <div class="industrial-icon-box me-3">
+                  <i class="bi bi-clock-fill"></i>
+                </div>
+                <div>
+                  <h5 class="card-title mb-1">Business Hours</h5>
+                  <p class="card-text text-muted mb-2">Monday - Saturday: 9:00 AM - 6:00 PM</p>
+                  <p class="card-text text-muted mb-2">Sunday: Closed</p>
+                  <span class="badge" [class.bg-success]="isBusinessOpen()" [class.bg-danger]="!isBusinessOpen()">
+                    {{ isBusinessOpen() ? 'Open Now' : 'Closed' }}
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card industrial-card">
+          <div class="position-relative">
+            <img src="assets/images/services/forklift-service-team.jpg" 
+                 alt="Forklift Service Team" class="card-img-top">
+            <div class="position-absolute bottom-0 start-0 w-100 p-3">
+              <div class="bg-dark bg-opacity-75 text-white p-3 rounded">
+                <h5 class="mb-1">Expert Team Ready</h5>
+                <p class="mb-0 small">Professional service at your doorstep</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-7">
+        <div class="card industrial-card">
+          <div class="card-body">
+            <div class="text-center mb-4">
+              <span class="badge bg-primary mb-3">Send Message</span>
+              <h3 class="card-title">Get a Quote</h3>
+              <p class="card-text text-muted">Fill in your details and we'll get back to you</p>
+            </div>
+
+            <form (ngSubmit)="onSubmit()" #enquiryForm="ngForm">
+              <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                  <div class="form-floating">
+                    <input type="text" class="form-control" id="name" [(ngModel)]="enquiry.name" name="name" required placeholder="Enter your full name">
+                    <label for="name">Full Name *</label>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-floating">
+                    <input type="email" class="form-control" id="email" [(ngModel)]="enquiry.email" name="email" required placeholder="your.email@example.com">
+                    <label for="email">Email Address *</label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                  <div class="form-floating">
+                    <input type="tel" class="form-control" id="phone" [(ngModel)]="enquiry.phone" name="phone" required placeholder="+91 9876543210">
+                    <label for="phone">Phone Number *</label>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-floating">
+                    <input type="text" class="form-control" id="subject" [(ngModel)]="enquiry.subject" name="subject" placeholder="How can we help?">
+                    <label for="subject">Subject</label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-floating mb-3">
+                <textarea class="form-control" id="message" [(ngModel)]="enquiry.message" name="message" rows="5" required placeholder="Tell us about your forklift requirements..."></textarea>
+                <label for="message">Message *</label>
+              </div>
+
+              <div class="form-check mb-4">
+                <input class="form-check-input" type="checkbox" id="subscribe" [(ngModel)]="enquiry.subscribe" name="subscribe">
+                <label class="form-check-label" for="subscribe">
+                  Send me updates about special offers and services
+                </label>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-lg w-100" [disabled]="!enquiryForm.form.valid">
+                <i class="bi bi-send-fill me-2"></i>Send Message
+              </button>
+            </form>
+
+            <div class="mt-3" *ngIf="successMessage">
+              <div class="alert alert-success d-flex align-items-center">
+                <i class="bi bi-check-circle-fill me-2"></i>
+                {{ successMessage }}
+              </div>
+            </div>
+
+            <div class="mt-3" *ngIf="errorMessage">
+              <div class="alert alert-danger d-flex align-items-center">
+                <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                {{ errorMessage }}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Map Section -->
+<section class="industrial-section industrial-section-gray">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-subtitle">Location</span>
+      <h2 class="section-title">Find Us</h2>
+      <p class="section-description">Visit our workshop for personalized service</p>
+    </div>
+    
+    <div class="card industrial-card">
+      <div class="card-body p-0">
+        <div class="row g-0">
+          <div class="col-lg-8">
+            <div class="map-container" style="height: 400px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display: flex; align-items: center; justify-content: center;">
+              <div class="text-center text-white">
+                <i class="bi bi-map fs-1 mb-3"></i>
+                <h4>Interactive Map</h4>
+                <p>123 Industrial Area, City, State</p>
+                <a href="#" class="btn btn-light">
+                  <i class="bi bi-box-arrow-up-right me-2"></i>Open in Google Maps
+                </a>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <div class="p-4">
+              <h4 class="mb-3">Visit Our Workshop</h4>
+              <div class="d-flex align-items-center mb-3">
+                <i class="bi bi-geo-alt-fill text-primary me-3"></i>
+                <div>
+                  <strong>Address</strong><br>
+                  <small class="text-muted">123 Industrial Area, City, State, PIN - 123456</small>
+                </div>
+              </div>
+              <div class="d-flex align-items-center mb-3">
+                <i class="bi bi-telephone-fill text-primary me-3"></i>
+                <div>
+                  <strong>Phone</strong><br>
+                  <small class="text-muted">+91 9876543210</small>
+                </div>
+              </div>
+              <div class="d-flex align-items-center mb-3">
+                <i class="bi bi-clock-fill text-primary me-3"></i>
+                <div>
+                  <strong>Hours</strong><br>
+                  <small class="text-muted">Mon-Sat: 9:00 AM - 6:00 PM</small><br>
+                  <small class="text-muted">Sunday: Closed</small>
+                </div>
+              </div>
+              <div class="d-grid gap-2">
+                <button class="btn btn-primary">
+                  <i class="bi bi-calendar-check me-2"></i>Schedule Visit
+                </button>
+                <button class="btn btn-outline-primary">
+                  <i class="bi bi-telephone me-2"></i>Call Now
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

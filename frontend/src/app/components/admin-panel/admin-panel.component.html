@@ -1,0 +1,359 @@
+<div class="admin-panel" *ngIf="!isLoggedIn; else dashboard">
+  <div class="login-container">
+    <div class="login-background">
+      <div class="login-overlay"></div>
+      <div class="login-particles"></div>
+    </div>
+    <div class="login-form-container">
+      <div class="login-header">
+        <div class="admin-logo">
+          <i class="fas fa-tools"></i>
+        </div>
+        <h2>Admin Portal</h2>
+        <p>Gems Square Forklift Management</p>
+      </div>
+      
+      <form (ngSubmit)="login()" class="login-form">
+        <div class="form-group">
+          <label for="username">
+            <i class="fas fa-user"></i>
+            Username
+          </label>
+          <div class="input-wrapper">
+            <input type="text" id="username" [(ngModel)]="loginCredentials.username" name="username" required placeholder="Enter admin username">
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label for="password">
+            <i class="fas fa-lock"></i>
+            Password
+          </label>
+          <div class="input-wrapper">
+            <input type="password" id="password" [(ngModel)]="loginCredentials.password" name="password" required placeholder="Enter password">
+          </div>
+        </div>
+        
+        <button type="submit" class="btn-login">
+          <i class="fas fa-sign-in-alt"></i>
+          Login to Dashboard
+        </button>
+      </form>
+      
+      <div class="login-error" *ngIf="loginError">
+        <i class="fas fa-exclamation-triangle"></i>
+        {{ loginError }}
+      </div>
+      
+      <div class="login-footer">
+        <p>Secure Admin Access</p>
+        <div class="security-features">
+          <span><i class="fas fa-shield-alt"></i> Encrypted</span>
+          <span><i class="fas fa-lock"></i> Protected</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<ng-template #dashboard>
+  <div class="admin-dashboard">
+    <header class="dashboard-header">
+      <div class="header-left">
+        <div class="dashboard-logo">
+          <i class="fas fa-tools"></i>
+        </div>
+        <div>
+          <h1>Admin Dashboard</h1>
+          <p>Forklift Management System</p>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="admin-info">
+          <span class="admin-badge">Administrator</span>
+          <span class="admin-time">{{ currentTime | date:'shortTime' }}</span>
+        </div>
+        <button class="btn-logout" (click)="logout()">
+          <i class="fas fa-sign-out-alt"></i>
+          Logout
+        </button>
+      </div>
+    </header>
+
+    <nav class="dashboard-nav">
+      <div class="nav-tabs">
+        <button class="nav-tab active" (click)="setActiveTab('products')">
+          <i class="fas fa-box"></i>
+          Products
+        </button>
+        <button class="nav-tab" (click)="setActiveTab('enquiries')">
+          <i class="fas fa-envelope"></i>
+          Enquiries
+        </button>
+        <button class="nav-tab" (click)="setActiveTab('analytics')">
+          <i class="fas fa-chart-bar"></i>
+          Analytics
+        </button>
+      </div>
+    </nav>
+
+    <main class="dashboard-main">
+      <!-- Products Management Section -->
+      <section class="dashboard-section" *ngIf="activeTab === 'products'">
+        <div class="section-header">
+          <h2>Product Management</h2>
+          <div class="section-stats">
+            <div class="stat-card">
+              <span class="stat-number">{{ products.length }}</span>
+              <span class="stat-label">Total Products</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-number">{{ getActiveProducts() }}</span>
+              <span class="stat-label">Active</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="add-product-card">
+            <div class="card-header">
+              <h3><i class="fas fa-plus-circle"></i> Add New Product</h3>
+            </div>
+            <form (ngSubmit)="addProduct()" class="product-form">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="name">Product Name *</label>
+                  <input type="text" id="name" [(ngModel)]="newProduct.name" name="name" placeholder="Enter product name" required>
+                </div>
+                <div class="form-group">
+                  <label for="category">Category</label>
+                  <select id="category" [(ngModel)]="newProduct.category" name="category">
+                    <option value="">Select category</option>
+                    <option value="Engine Parts">Engine Parts</option>
+                    <option value="Hydraulic Parts">Hydraulic Parts</option>
+                    <option value="Electrical Parts">Electrical Parts</option>
+                    <option value="Tires & Wheels">Tires & Wheels</option>
+                  </select>
+                </div>
+              </div>
+              
+              <div class="form-group">
+                <label for="description">Description *</label>
+                <textarea id="description" [(ngModel)]="newProduct.description" name="description" placeholder="Enter product description" required></textarea>
+              </div>
+              
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="price">Price (₹) *</label>
+                  <input type="number" id="price" [(ngModel)]="newProduct.price" name="price" placeholder="0.00" required min="0" step="0.01">
+                </div>
+                <div class="form-group">
+                  <label for="image">Image URL</label>
+                  <input type="text" id="image" [(ngModel)]="newProduct.image" name="image" placeholder="https://example.com/image.jpg">
+                </div>
+              </div>
+              
+              <div class="form-actions">
+                <button type="submit" class="btn-primary">
+                  <i class="fas fa-plus"></i>
+                  Add Product
+                </button>
+                <button type="button" class="btn-secondary" (click)="resetForm()">
+                  <i class="fas fa-undo"></i>
+                  Reset
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <div class="products-list-card">
+            <div class="card-header">
+              <h3><i class="fas fa-list"></i> Existing Products</h3>
+              <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search products..." (input)="searchProducts($event)">
+              </div>
+            </div>
+            
+            <div class="products-table-container">
+              <table class="products-table">
+                <thead>
+                  <tr>
+                    <th>Product</th>
+                    <th>Category</th>
+                    <th>Price</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let product of filteredProducts">
+                    <td *ngIf="editingProduct?._id !== product._id">
+                      <div class="product-info">
+                        <div class="product-image" *ngIf="product.image">
+                          <img [src]="product.image" [alt]="product.name">
+                        </div>
+                        <div>
+                          <h4>{{ product.name }}</h4>
+                          <p>{{ product.description | slice:0:50 }}...</p>
+                        </div>
+                      </div>
+                    </td>
+                    <td *ngIf="editingProduct?._id === product._id" colspan="5">
+                      <form (ngSubmit)="updateProduct()" class="edit-form">
+                        <div class="edit-form-grid">
+                          <input type="text" [(ngModel)]="editingProduct.name" name="name" placeholder="Name" required>
+                          <input type="text" [(ngModel)]="editingProduct.category" name="category" placeholder="Category">
+                          <input type="number" [(ngModel)]="editingProduct.price" name="price" placeholder="Price" required>
+                          <input type="text" [(ngModel)]="editingProduct.image" name="image" placeholder="Image URL">
+                        </div>
+                        <div class="edit-form-actions">
+                          <button type="submit" class="btn-success">
+                            <i class="fas fa-save"></i>
+                            Update
+                          </button>
+                          <button type="button" class="btn-secondary" (click)="cancelEdit()">
+                            <i class="fas fa-times"></i>
+                            Cancel
+                          </button>
+                        </div>
+                      </form>
+                    </td>
+                    <td *ngIf="editingProduct?._id !== product._id">
+                      <span class="category-badge">{{ product.category || 'Uncategorized' }}</span>
+                    </td>
+                    <td *ngIf="editingProduct?._id !== product._id">
+                      <span class="price">₹{{ product.price }}</span>
+                    </td>
+                    <td *ngIf="editingProduct?._id !== product._id">
+                      <span class="status-badge active">Active</span>
+                    </td>
+                    <td *ngIf="editingProduct?._id !== product._id">
+                      <div class="action-buttons">
+                        <button class="btn-edit" (click)="editProduct(product)" title="Edit">
+                          <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="btn-delete" (click)="deleteProduct(product._id)" title="Delete">
+                          <i class="fas fa-trash"></i>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+              
+              <div class="empty-state" *ngIf="filteredProducts.length === 0">
+                <i class="fas fa-box-open"></i>
+                <h4>No products found</h4>
+                <p>Start by adding your first product</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Customer Enquiries Section -->
+      <section class="dashboard-section" *ngIf="activeTab === 'enquiries'">
+        <div class="section-header">
+          <h2>Customer Enquiries</h2>
+          <div class="section-stats">
+            <div class="stat-card">
+              <span class="stat-number">{{ enquiries.length }}</span>
+              <span class="stat-label">Total Enquiries</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-number">{{ getPendingEnquiries() }}</span>
+              <span class="stat-label">Pending</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="enquiries-container">
+          <div class="enquiries-filters">
+            <button class="filter-btn active">All</button>
+            <button class="filter-btn">Pending</button>
+            <button class="filter-btn">Responded</button>
+          </div>
+
+          <div class="enquiries-list">
+            <div class="enquiry-card" *ngFor="let enquiry of enquiries">
+              <div class="enquiry-header">
+                <div class="enquiry-info">
+                  <h4>{{ enquiry.name }}</h4>
+                  <div class="enquiry-meta">
+                    <span><i class="fas fa-envelope"></i> {{ enquiry.email }}</span>
+                    <span><i class="fas fa-phone"></i> {{ enquiry.phone }}</span>
+                  </div>
+                </div>
+                <div class="enquiry-date">
+                  <i class="fas fa-calendar"></i>
+                  {{ enquiry.createdAt | date:'mediumDate' }}
+                </div>
+              </div>
+              
+              <div class="enquiry-content">
+                <p><strong>Message:</strong> {{ enquiry.message }}</p>
+              </div>
+              
+              <div class="enquiry-actions">
+                <button class="btn-respond">
+                  <i class="fas fa-reply"></i>
+                  Respond
+                </button>
+                <button class="btn-archive">
+                  <i class="fas fa-archive"></i>
+                  Archive
+                </button>
+                <button class="btn-delete" (click)="deleteEnquiry(enquiry._id)">
+                  <i class="fas fa-trash"></i>
+                  Delete
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Analytics Section -->
+      <section class="dashboard-section" *ngIf="activeTab === 'analytics'">
+        <div class="section-header">
+          <h2>Analytics Overview</h2>
+        </div>
+
+        <div class="analytics-grid">
+          <div class="analytics-card">
+            <h3>Products Statistics</h3>
+            <div class="chart-placeholder">
+              <i class="fas fa-chart-pie"></i>
+              <p>Product categories distribution</p>
+            </div>
+          </div>
+          
+          <div class="analytics-card">
+            <h3>Enquiries Trend</h3>
+            <div class="chart-placeholder">
+              <i class="fas fa-chart-line"></i>
+              <p>Monthly enquiries timeline</p>
+            </div>
+          </div>
+          
+          <div class="analytics-card">
+            <h3>Recent Activity</h3>
+            <div class="activity-list">
+              <div class="activity-item">
+                <i class="fas fa-plus-circle"></i>
+                <span>New product added</span>
+                <small>2 hours ago</small>
+              </div>
+              <div class="activity-item">
+                <i class="fas fa-envelope"></i>
+                <span>New enquiry received</span>
+                <small>5 hours ago</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</ng-template>
